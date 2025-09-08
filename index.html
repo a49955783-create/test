@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>تحديث مركز العمليات للصحة</title>
+  <link rel="icon" href="logo-left.png">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Intro (ambulance) -->
+<div id="intro" class="intro hidden">
+  <div class="beacons">
+    <span class="b red"></span>
+    <span class="b blue"></span>
+  </div>
+  <img class="intro-logo" src="logo-left.png" alt="EMS">
+  <div class="intro-title"><b>EMS</b> مستشفى ريسبكت</div>
+</div>
+
+<!-- Sticky header -->
+<header class="topbar">
+  <img class="logo" src="logo-left.png" alt="logo left">
+  <h1>تحديث مركز العمليات للصحة</h1>
+  <img class="logo" src="logo-right.png" alt="logo right">
+</header>
+
+<main class="container">
+
+  <!-- النتيجة النهائية -->
+  <section class="panel">
+    <div class="panel-title">النتيجة النهائية</div>
+    <textarea id="result" class="result-box" rows="10" placeholder="النتيجة ستظهر هنا..."></textarea>
+    <div class="row gap">
+      <button id="copyBtn" class="btn">نسخ النتيجة</button>
+    </div>
+    <div class="hint">المستلم يُحتسب ضمن العدد ولا يُعرض ضمن قائمة الميدان.</div>
+  </section>
+
+  <!-- تحذير نسخ -->
+  <div id="toast" class="toast">تم النسخ</div>
+
+  <!-- حقول المستلم/النائب -->
+  <section class="panel">
+    <div class="row two">
+      <div class="field-group">
+        <div class="fg-title">المستلم — <span>الاسم</span></div>
+        <input id="recName" class="input" placeholder="الاسم">
+        <input id="recCode" class="input" placeholder="الكود">
+        <div id="recErr" class="error hidden">يجب عليك كتابة الاسم مع كود</div>
+      </div>
+      <div class="field-group">
+        <div class="fg-title">النائب — <span>الاسم</span></div>
+        <input id="depName" class="input" placeholder="الاسم">
+        <input id="depCode" class="input" placeholder="الكود">
+        <div id="depErr" class="error hidden">يجب عليك كتابة الاسم مع كود</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- رفع/لصق صورة (زر سفلي فقط) -->
+  <section class="panel">
+    <div class="row">
+      <label class="btn violet" for="imgInput">رفع / لصق صورة</label>
+      <input id="imgInput" type="file" accept="image/*" hidden>
+    </div>
+    <div id="drop" class="dropzone">اسحب وأفلت صورة هنا، أو الصقها بـ <b>Ctrl+V</b></div>
+    <div class="tiny">يفضّل رفع/لصق صورة عالية الجودة. أحيانًا ستحتاج لتعديل النتائج يدويًا قبل الإرسال.</div>
+  </section>
+
+  <!-- قائمة العناصر -->
+  <section class="panel">
+    <div class="panel-title">القائمة (ضبط/الاسم//الكود//الحالة//الموقع):</div>
+    <div id="rows"></div>
+    <div class="row mt">
+      <button id="addRowBtn" class="btn violet">إضافة سطر جديد</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Drawer للجوال للطول فقط -->
+<aside id="drawer" class="drawer">
+  <div class="drawer-card">
+    <div class="drawer-header">
+      <button id="closeDrawer" class="icon-btn">×</button>
+      <div class="drawer-title">عنصر جديد/تعديل</div>
+    </div>
+    <div class="drawer-body">
+      <input id="dName" class="input" placeholder="الاسم">
+      <input id="dCode" class="input" placeholder="الكود (مثال DA5)">
+      <select id="dState" class="input">
+        <option value="في الميدان">في الميدان</option>
+        <option value="مشغول">مشغول</option>
+        <option value="خارج الخدمة">خارج الخدمة</option>
+        <option value="مشغول - تدريب">مشغول - تدريب</option>
+        <option value="مشغول - اختبار">مشغول - اختبار</option>
+      </select>
+      <select id="dLoc" class="input">
+        <option value="">-- لاشيء --</option>
+        <option value="الغرب">الغرب</option>
+        <option value="الشرق">الشرق</option>
+        <option value="الشمال">الشمال</option>
+        <option value="الجنوب">الجنوب</option>
+        <option value="الوسط">الوسط</option>
+        <option value="ساندي">ساندي</option>
+        <option value="بوليتو">بوليتو</option>
+      </select>
+    </div>
+    <div class="drawer-actions">
+      <button id="drawerSave" class="btn violet">تم</button>
+    </div>
+  </div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
